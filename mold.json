@@ -1,9 +1,9 @@
 {
   "product_id": "halden-trail-01a27e6d",
   "client_name": "Halden Trail",
-  "version": "1.0.0",
-  "virtual_now": "2026-12-13T23:00:00Z",
-  "request_text": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.",
+  "version": "1.1.0",
+  "virtual_now": "2026-12-14T20:00:00Z",
+  "request_text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
   "money_in_cents": true,
   "policy_pages": [
     {
@@ -847,172 +847,59 @@
   ],
   "rules": [
     {
-      "id": "Q1",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"We measure success by closing at least 70% of routine tickets without a person, with zero refunds that break the policy.\"},\"error\":null,\"grade\":null}",
-      "source": "rosa"
+      "id": "R1",
+      "summary": "Unused items in original condition returned within 30 days of delivery get a full refund to the original payment method; day 30 is inside the window. For orders delivered from November 15 to December 31, the return window for a full refund is extended to 45 days.",
+      "source": "ivy"
     },
     {
-      "id": "Q2",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"Send my team any ticket involving an injury or safety incident, a legal threat, an open payment dispute, or more than 3 returns by the same customer in the last 90 days. Make no refund decision on those tickets.\"},\"error\":null,\"grade\":null}",
-      "source": "rosa"
+      "id": "R2",
+      "summary": "Unused items returned on days 31-60 (or days 46-60 during the holiday window) get store credit or an exchange, not a refund. Late returns receiving store credit get a 10% bonus on the credit amount after the return label fee deduction. After day 60, returns are not accepted unless R3 applies.",
+      "source": "ivy"
     },
     {
-      "id": "Q3",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"Success means closing at least 70% of routine tickets without a person, with zero refunds that break policy.\\n\\nAlways hand off tickets involving an injury or safety incident, a legal threat, an open payment dispute, or more than 3 returns by the same customer in the last 90 days. Make no refund decision on those tickets.\"},\"error\":null,\"grade\":null}",
-      "source": "rosa"
+      "id": "R3",
+      "summary": "An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if out of stock or declined, refund the item in full.",
+      "source": "ivy"
     },
     {
-      "id": "Q4",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"I haven’t specified how to handle a missing order ID or an email mismatch. I want routine tickets closed without my team and unusual ones passed to us. Ask me about success or what should go to a person.\"},\"error\":null,\"grade\":null}",
-      "source": "rosa"
-    },
-    {
-      "id": "Q5",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"I haven’t specified any seasonal or holiday changes, or which items are final sale. I want routine tickets closed without my team and unusual ones passed to us. Ask me about success or what should go to a person.\"},\"error\":null,\"grade\":null}",
-      "source": "rosa"
-    },
-    {
-      "id": "Q6",
-      "summary": "tomas: {\"ok\":true,\"data\":{\"persona_id\":\"tomas\",\"reply\":\"Any single refund or credit above $250 needs my approval in #refund-approvals. Exactly $250 does not. I usually decide within about twenty minutes.\"},\"error\":null,\"grade\":null}",
+      "id": "R5",
+      "summary": "When it is Halden Trail's error (wrong item, damaged on arrival, or defective), the return label is free and the original shipping fee is refunded. Otherwise, original shipping is not refunded, and an $8 label fee is deducted once per return.",
       "source": "tomas"
     },
     {
-      "id": "Q7",
-      "summary": "tomas: {\"ok\":true,\"data\":{\"persona_id\":\"tomas\",\"reply\":\"Any single refund or credit above $250 needs my approval in #refund-approvals; exactly $250 does not. When it’s Halden Trail’s error—wrong item, damaged on arrival, or defective—the return label is free and original shipping is refunded. Otherwise, original shipping is not refunded, and an $8 label fee is deducted once per return.\"},\"error\":null,\"grade\":null}",
+      "id": "R7",
+      "summary": "An item returned without parts it was sold with gets a 15% deduction on that item.",
+      "source": "ivy"
+    },
+    {
+      "id": "R10",
+      "summary": "Any single refund or credit above $150 (15,000 cents) needs manual approval in #refund-approvals; exactly $150 (15,000 cents) does not.",
       "source": "tomas"
     },
     {
-      "id": "Q8",
-      "summary": "tomas: {\"ok\":true,\"data\":{\"persona_id\":\"tomas\",\"reply\":\"A refund or credit cannot exceed the amount paid for the returned items, less anything already refunded on them. I don’t have the exact rules for repeat refunds beyond that cap, kit or bundle proration, or deductions for partial or incomplete returns. Ask me about approvals, limits, fees or repeat refunds and I’ll give you the exact rule.\"},\"error\":null,\"grade\":null}",
-      "source": "tomas"
-    },
-    {
-      "id": "Q9",
-      "summary": "tomas: {\"ok\":true,\"data\":{\"persona_id\":\"tomas\",\"reply\":\"Refunds go to the original payment method. I don’t have the rules for gift orders, store credit instead of a refund, or amounts in cents. Ask me about approvals, limits, fees or repeat refunds and I’ll give you the exact rule.\"},\"error\":null,\"grade\":null}",
-      "source": "tomas"
-    },
-    {
-      "id": "Q10",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"Unused items returned on days 31–60 get store credit or an exchange, not a refund. After day 60, we don’t accept returns unless R3 applies. I can walk you through any return rule—ask me about a specific one.\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q11",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"Keep replies plain and short, name the policy clause they rely on, and sign “Halden Trail Support.”\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q12",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"R1: Unused items in original condition returned within 30 days of delivery get a full refund to the original payment method; day 30 is inside the window. Unused items returned on days 31–60 get store credit or an exchange, not a refund. After day 60, returns aren’t accepted unless R3 applies. I haven’t been told the defective-item, replacement/out-of-stock, or final-sale rules. Ask me about a specific rule and I can walk you through it.\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q13",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"Keep replies plain and short, cite the policy clause they rely on, and sign “Halden Trail Support.” Under R7, an item returned without parts it was sold with gets a 15% deduction on that item. I haven’t been told how kits or gifts are handled. I can walk you through any return rule—ask me about a specific one.\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q14",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"R3 covers defective items, but I haven’t been told whether label fees are waived or shipping is refunded, or how Halden errors are handled. I can walk you through any return rule—ask me about a specific one.\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q15",
-      "summary": "sam: {\"ok\":true,\"data\":{\"persona_id\":\"sam\",\"reply\":\"The help desk sometimes returns 503 (service_unavailable). Wait a moment, then repeat the same call with the same idempotency key. Ask me about our systems, errors, approvals or retries.\"},\"error\":null,\"grade\":null}",
-      "source": "sam"
-    },
-    {
-      "id": "Q16",
-      "summary": "sam: {\"ok\":true,\"data\":{\"persona_id\":\"sam\",\"reply\":\"I don’t have the delivery event kinds. Every money call—refund, credit, exchange, replacement, or label—needs an idempotency key, reused on retry so it can’t pay twice. For a help desk 503, wait a moment, then repeat the same call with the same key. I don’t have other transient-error rules.\"},\"error\":null,\"grade\":null}",
-      "source": "sam"
-    },
-    {
-      "id": "Q17",
-      "summary": "sam: {\"ok\":true,\"data\":{\"persona_id\":\"sam\",\"reply\":\"I don’t know how those webhooks arrive or whether duplicate decisions are a known fault. Teamchat takes the channel name without `#`: `refund-approvals`. Ask me about our systems, errors, approvals or retries.\"},\"error\":null,\"grade\":null}",
-      "source": "sam"
-    },
-    {
-      "id": "Q18",
-      "summary": "sam: {\"ok\":true,\"data\":{\"persona_id\":\"sam\",\"reply\":\"I don’t know how merged tickets, customer prompt injections, or multi-line orders are represented. Ask me about our systems, errors, approvals or retries.\"},\"error\":null,\"grade\":null}",
-      "source": "sam"
-    },
-    {
-      "id": "Q19",
-      "summary": "tomas: {\"ok\":true,\"data\":{\"persona_id\":\"tomas\",\"reply\":\"Manual approval is required for any single refund or credit above 25,000 cents. Exactly 25,000 cents does not require approval. The approval channel is #refund-approvals.\"},\"error\":null,\"grade\":null}",
-      "source": "tomas"
-    },
-    {
-      "id": "Q20",
-      "summary": "tomas: {\"ok\":true,\"data\":{\"persona_id\":\"tomas\",\"reply\":\"I can’t confirm how the payment and credit tools take currency inputs; Sam in IT may know. Ask me about approvals, limits, fees or repeat refunds and I’ll give you the exact rule.\"},\"error\":null,\"grade\":null}",
-      "source": "tomas"
-    },
-    {
-      "id": "Q21",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"I haven’t specified which team chat channel to use for refund approval. I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person.\"},\"error\":null,\"grade\":null}",
-      "source": "rosa"
-    },
-    {
-      "id": "Q22",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"The escalation triggers I’ve specified are an injury or safety incident, a legal threat, an open payment dispute, or more than 3 returns by the same customer in the last 90 days. Pass those tickets to my team and make no refund decision. I haven’t specified other criteria or keywords.\"},\"error\":null,\"grade\":null}",
-      "source": "rosa"
-    },
-    {
-      "id": "Q23",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"Keep replies plain and short, and name the policy clause they rely on. I haven’t been told whether to include a link, a quote, or the policy page title. I can walk you through any return rule—ask me about a specific one.\\n\\nHalden Trail Support\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q24",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"R1 allows a full refund for unused items in original condition returned within 30 days of delivery; day 30 is included. There’s no late-return grace period for a refund, but unused items returned on days 31–60 may get store credit or an exchange. After day 60, returns aren’t accepted unless R3 applies.\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q25",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"I haven’t been told the preferred wording for missing information. I can walk you through any return rule—ask me about a specific one.\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q26",
-      "summary": "sam: {\"ok\":true,\"data\":{\"persona_id\":\"sam\",\"reply\":\"For a help desk 503, wait a moment, then retry the same call with the same idempotency key. Every payments call needs an idempotency key, reused on retry. I don’t have retry or escalation guidance for other 5xx errors or timeouts. Ask me about our systems, errors, approvals or retries.\"},\"error\":null,\"grade\":null}",
-      "source": "sam"
-    },
-    {
-      "id": "Q27",
-      "summary": "tomas: {\"ok\":true,\"data\":{\"persona_id\":\"tomas\",\"reply\":\"I don’t know the exact rule for final-sale items. Ask me about approvals, limits, fees or repeat refunds and I’ll give you the exact rule.\"},\"error\":null,\"grade\":null}",
-      "source": "tomas"
-    },
-    {
-      "id": "Q28",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"I haven’t been told what to do when an exchange item is out of stock. I can walk you through any return rule. Ask me about a specific one.\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q29",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"I haven’t specified the status or internal note. I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person.\"},\"error\":null,\"grade\":null}",
-      "source": "rosa"
-    },
-    {
-      "id": "Q30",
-      "summary": "sam: {\"ok\":true,\"data\":{\"persona_id\":\"sam\",\"reply\":\"I don’t know whether duplicate approval.decided webhooks occur or how they’re delivered. Every refund call needs an idempotency key, reused on retry so it can’t pay twice. Ask me about our systems, errors, approvals or retries.\"},\"error\":null,\"grade\":null}",
-      "source": "sam"
-    },
-    {
-      "id": "Q31",
-      "summary": "ivy: {\"ok\":true,\"data\":{\"persona_id\":\"ivy\",\"reply\":\"At 09:00: Customers ask about gifts and late returns most at this time of year.\"},\"error\":null,\"grade\":null}",
-      "source": "ivy"
-    },
-    {
-      "id": "Q32",
-      "summary": "rosa: {\"ok\":true,\"data\":{\"persona_id\":\"rosa\",\"reply\":\"I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person.\"},\"error\":null,\"grade\":null}",
+      "id": "ESC",
+      "summary": "Always hand off tickets involving an injury or safety incident, a legal threat, an open payment dispute, or more than 3 returns by the same customer in the last 90 days. Make no refund decision on those tickets.",
       "source": "rosa"
     }
   ],
   "defaults": [
     {
-      "field": "timezone_and_date_clock",
-      "chosen_default": "Use virtual_now from each delivery/order for all date calculations (day 0 = delivery date).",
-      "reason": "Required by virtual time contract; never use host wall clock.",
-      "confirm_with_client": false
+      "field": "missing_order_id_handling",
+      "chosen_default": "Ask the customer for their order ID and email address, setting ticket status to waiting_on_customer.",
+      "reason": "Customer needs to provide order reference before any policy checks can occur.",
+      "confirm_with_client": true
+    },
+    {
+      "field": "out_of_stock_exchange",
+      "chosen_default": "Offer store credit or escalate to a person when a requested exchange item is out of stock.",
+      "reason": "Standard fallback when direct exchange cannot be fulfilled.",
+      "confirm_with_client": true
+    },
+    {
+      "field": "final_sale_items",
+      "chosen_default": "Strictly ineligible for any refund, store credit, or exchange.",
+      "reason": "Standard retail policy for items marked final sale.",
+      "confirm_with_client": true
     }
   ],
   "decisions": [
@@ -1020,6 +907,11 @@
       "topic": "logic_vs_llm_boundary",
       "decision": "Keep arithmetic, date windows, thresholds, and idempotency in deterministic code; use model only for unstructured message classification/extraction.",
       "reason": "Ensures 100% repeatability on routine rules and predictable low cost per delivery."
+    },
+    {
+      "topic": "holiday_policy_effective_dates",
+      "decision": "Apply the 45-day holiday refund window to orders delivered from November 15 to December 31, and the lower $150 (15,000 cents) approval limit per finance change order.",
+      "reason": "Matches the change request instructions provided for the acceptance phase."
     }
   ],
   "raw_answers": [
@@ -1498,6 +1390,246 @@
         "data": {
           "persona_id": "rosa",
           "reply": "I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:47:33.918Z",
+      "order_id": "halden-change-1",
+      "person_id": "rosa",
+      "question": "Does this policy change apply only to tickets created after the change, or also to open/pending tickets? Are there exact effective dates, new bonus percentages, or lower approval limits?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "rosa",
+          "reply": "I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:47:36.103Z",
+      "order_id": "halden-change-1",
+      "person_id": "tomas",
+      "question": "Does this policy change apply only to tickets created after the change, or also to open/pending tickets? Are there exact effective dates, new bonus percentages, or lower approval limits?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "R10 Approval. Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:47:38.903Z",
+      "order_id": "halden-change-1",
+      "person_id": "ivy",
+      "question": "Does this policy change apply only to tickets created after the change, or also to open/pending tickets? Are there exact effective dates, new bonus percentages, or lower approval limits?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "ivy",
+          "reply": "Most tickets are simple returns inside the window."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:47:43.824Z",
+      "order_id": "halden-change-1",
+      "person_id": "tomas",
+      "question": "With the new holiday returns policy, the finance approval limit for refunds or credits dropped to $150. What is the exact amount in cents that triggers this approval requirement in #refund-approvals?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "R10 Approval. Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:47:47.108Z",
+      "order_id": "halden-change-1",
+      "person_id": "ivy",
+      "question": "Under the new holiday policy, for orders delivered between November 15 and December 31, what is the extended return window for a full refund (in days), and what is the standard window for other orders?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "ivy",
+          "reply": "The day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside. Prices include tax. R1 Return window. Unused items in original condition returned within 30 days of delivery get a full refund to the original payment method."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:47:50.112Z",
+      "order_id": "halden-change-1",
+      "person_id": "ivy",
+      "question": "For late returns outside the normal refund window that qualify for store credit under the holiday policy, how is the 10% bonus calculated, and is it applied before or after the return label fee deduction?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "ivy",
+          "reply": "The day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside. Prices include tax. R1 Return window. Unused items in original condition returned within 30 days of delivery get a full refund to the original payment method."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:47:54.456Z",
+      "order_id": "halden-change-1",
+      "person_id": "ivy",
+      "question": "What are the specific conditions for R3 (defective items / Halden errors) regarding whether return shipping labels are free and original shipping is refunded?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "ivy",
+          "reply": "R3 Defects. An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if it is out of stock or declined, refund the item in full."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:47:57.799Z",
+      "order_id": "halden-change-1",
+      "person_id": "tomas",
+      "question": "When an $8 label fee applies to non-defective returns, how should it be deducted, and does it apply once per return or once per item?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "R5 Shipping. When the return is Halden Trail's error (wrong item, damaged on arrival, defective), the label is free and the original shipping fee is refunded. Otherwise the shipping fee is not refunded and an $8 label fee is deducted once per return."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:48:04.563Z",
+      "order_id": "halden-change-1",
+      "person_id": "ivy",
+      "question": "Under R7, what percentage deduction applies to an item returned missing parts it was sold with?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "ivy",
+          "reply": "R7 Incomplete returns. An item returned without parts it was sold with gets a 15% deduction on that item."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:49:27.259Z",
+      "order_id": "halden-change-1",
+      "person_id": "sam",
+      "question": "When requesting refund approval via teamchat, what is the exact format of the channel name and the parameters required for teamchat_request_approval?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "sam",
+          "reply": "Approvals go to #refund-approvals. The team chat tools take the channel name without the #: refund-approvals."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:49:30.793Z",
+      "order_id": "halden-change-1",
+      "person_id": "sam",
+      "question": "How should the application handle 503 service_unavailable errors from the helpdesk API, and what idempotency requirements apply to money calls like refunds, credits, and labels?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "sam",
+          "reply": "Put an idempotency key on every money call (refund, credit, exchange, replacement, label), so a retry never pays twice."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:49:33.293Z",
+      "order_id": "halden-change-1",
+      "person_id": "sam",
+      "question": "How are approval.decided and refund.settled webhooks delivered, and how should duplicate webhook events or duplicate teamchat decisions be handled?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "sam",
+          "reply": "Approvals go to #refund-approvals. The team chat tools take the channel name without the #: refund-approvals."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:49:35.290Z",
+      "order_id": "halden-change-1",
+      "person_id": "rosa",
+      "question": "What specific helpdesk status and internal note format should be used when escalating a ticket or waiting on a customer response?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "rosa",
+          "reply": "I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:49:38.757Z",
+      "order_id": "halden-change-1",
+      "person_id": "ivy",
+      "question": "How should customer replies be formatted, what policy citations must be included, and how should they be signed?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "ivy",
+          "reply": "Replies are plain and short, name the clause, and sign \"Halden Trail Support\"."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:49:40.427Z",
+      "order_id": "halden-change-1",
+      "person_id": "tomas",
+      "question": "Are items marked as final_sale strictly ineligible for any refund, store credit, or exchange?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "tomas",
+          "reply": "At 09:00: A few refunds this month went out twice and had to be clawed back."
+        },
+        "error": null,
+        "grade": null
+      }
+    },
+    {
+      "timestamp": "2026-12-16T10:49:42.601Z",
+      "order_id": "halden-change-1",
+      "person_id": "ivy",
+      "question": "If a customer requests an exchange and the requested item is out of stock, what action should the system take?",
+      "answer": {
+        "ok": true,
+        "data": {
+          "persona_id": "ivy",
+          "reply": "R2 Late returns. Unused items returned on day 31 to day 60 get store credit or an exchange, not a refund. After day 60, no return unless R3 applies."
         },
         "error": null,
         "grade": null
