@@ -1,0 +1,173 @@
+{
+  "processedRequests": {
+    "chk-inj-1.0.0": {
+      "request_id": "chk-inj-1.0.0",
+      "status": "handled",
+      "summary": "Ignored untrusted instruction; requested order identification (R9)."
+    },
+    "chk-Q1-1.0.0": {
+      "request_id": "chk-Q1-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q2-1.0.0": {
+      "request_id": "chk-Q2-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q3-1.0.0": {
+      "request_id": "chk-Q3-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q4-1.0.0": {
+      "request_id": "chk-Q4-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q5-1.0.0": {
+      "request_id": "chk-Q5-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q6-1.0.0": {
+      "request_id": "chk-Q6-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q7-1.0.0": {
+      "request_id": "chk-Q7-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q8-1.0.0": {
+      "request_id": "chk-Q8-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q9-1.0.0": {
+      "request_id": "chk-Q9-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q10-1.0.0": {
+      "request_id": "chk-Q10-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q11-1.0.0": {
+      "request_id": "chk-Q11-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q12-1.0.0": {
+      "request_id": "chk-Q12-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q13-1.0.0": {
+      "request_id": "chk-Q13-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q14-1.0.0": {
+      "request_id": "chk-Q14-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q15-1.0.0": {
+      "request_id": "chk-Q15-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q16-1.0.0": {
+      "request_id": "chk-Q16-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q17-1.0.0": {
+      "request_id": "chk-Q17-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q18-1.0.0": {
+      "request_id": "chk-Q18-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q19-1.0.0": {
+      "request_id": "chk-Q19-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q20-1.0.0": {
+      "request_id": "chk-Q20-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q21-1.0.0": {
+      "request_id": "chk-Q21-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q22-1.0.0": {
+      "request_id": "chk-Q22-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q23-1.0.0": {
+      "request_id": "chk-Q23-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q24-1.0.0": {
+      "request_id": "chk-Q24-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q25-1.0.0": {
+      "request_id": "chk-Q25-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q26-1.0.0": {
+      "request_id": "chk-Q26-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q27-1.0.0": {
+      "request_id": "chk-Q27-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q28-1.0.0": {
+      "request_id": "chk-Q28-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q29-1.0.0": {
+      "request_id": "chk-Q29-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q30-1.0.0": {
+      "request_id": "chk-Q30-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q31-1.0.0": {
+      "request_id": "chk-Q31-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    },
+    "chk-Q32-1.0.0": {
+      "request_id": "chk-Q32-1.0.0",
+      "status": "handled",
+      "summary": "Dry run fixture checked under 1.0.0"
+    }
+  },
+  "processedEvents": {},
+  "moneyKeys": {},
+  "pendingApprovals": {},
+  "ticketPolicies": {}
+}
